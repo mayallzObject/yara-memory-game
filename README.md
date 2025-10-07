@@ -4,6 +4,20 @@
 
 A high-quality memory card game implementation using React Native, Expo, and TypeScript, following enterprise-level development practices and code quality standards.
 
+---
+
+## 📚 Documentation Index
+
+- [COMPONENTS.md](./COMPONENTS.md): UI component API & usage
+- [HOOKS.md](./HOOKS.md): Custom hooks API & usage
+- [CONTEXT.md](./CONTEXT.md): Context/state management patterns
+- [STYLEGUIDE.md](./STYLEGUIDE.md): Code style & formatting rules
+- [GUIDE.md](./GUIDE.md): Onboarding, architecture, and best practices
+- [API.md](./API.md): API reference for context, hooks, and utilities
+- [GAME_MANUAL_REVIEW.md](./GAME_MANUAL_REVIEW.md): Manual playthrough & review checklist
+
+---
+
 ## 📋 Project Overview
 
 This is a memory card matching game where players tap cards to reveal images underneath and try to find matching pairs. Built as part of Yara's coding exercise with focus on clean architecture, performance, and maintainable code.
@@ -267,7 +281,8 @@ expo build:web
 **Lead Developer**: Professional React Native implementation following industry standards and best practices.
 
 ## 🗂️ Project Management
-Track progress and tasks on the [Kanban Board](<your-kanban-board-url>).
+
+Track progress and tasks on the [Kanban Board](your-kanban-board-url).
 
 ## 🚀 Quick Start
 
@@ -277,16 +292,13 @@ npm start
 ```
 
 ## 🤝 Contributing
+
 - Follow code style and commit conventions
 - Run `npm run validate` before pushing
 - Open pull requests for all changes
 
 ## 📄 License
+
 This project is for demonstration purposes only. Contact author for usage rights.
 
-## 👨‍💻 Author
-Ivaylo — Lead React Native Developer
-
 ---
-
-_Built with ❤️ for Yara's coding exercise._
