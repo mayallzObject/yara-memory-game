@@ -17,17 +17,26 @@
   },
   "plugins": ["@typescript-eslint", "react", "react-hooks", "react-native", "prettier"],
   "rules": {
-    // Prettier
     "prettier/prettier": "error",
-
-    // General best practices
     "prefer-const": "error",
     "no-var": "error",
     "no-console": ["warn", { "allow": ["warn", "error"] }],
     "no-debugger": "error",
-    "no-duplicate-imports": "error",
     "eqeqeq": ["error", "always"],
-    "curly": ["error", "all"]
+    "curly": ["error", "all"],
+    "sort-imports": [
+      "error",
+      {
+        "ignoreCase": true,
+        "ignoreDeclarationSort": true,
+        "ignoreMemberSort": false,
+        "memberSyntaxSortOrder": ["none", "all", "multiple", "single"],
+        "allowSeparatedGroups": true
+      }
+    ],
+  "import/no-duplicates": "error",
+  "react-native/no-unused-styles": "off",
+  "react/prop-types": "off"
   },
   "env": {
     "react-native/react-native": true,
@@ -37,6 +46,12 @@
   "settings": {
     "react": {
       "version": "detect"
+    },
+    "import/resolver": {
+      "node": {
+        "extensions": [".js", ".jsx", ".ts", ".tsx"],
+        "moduleDirectory": ["node_modules", "src"]
+      }
     }
   },
   "ignorePatterns": [
