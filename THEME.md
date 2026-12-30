@@ -15,6 +15,7 @@ This document explains the comprehensive theming system used in the Yara Memory 
 ## Theme Tokens Structure
 
 Tokens are organized by category:
+
 - **Colors:** `theme.colors` (primary, background, surface, onPrimary, etc.)
 - **Spacing:** `theme.spacing` (xs, sm, md, lg, xl)
 - **Typography:** `theme.typography` (fontFamilies, fontSizes, fontWeights)
@@ -22,6 +23,7 @@ Tokens are organized by category:
 - **Shadows:** `theme.shadows` (xs, sm, md, lg)
 
 Example (from `src/theme/themes.ts`):
+
 ```ts
 export const lightTheme = {
   colors: {
@@ -75,6 +77,7 @@ export const Header = ({ title, subtitle, size = 'md', center = true, ...props }
 ---
 
 ## Best Practices
+
 - **Never hardcode** colors, spacing, or font values—always use tokens.
 - Use `useThemedStyles` for memoized, theme-aware styles.
 - Reference tokens in all custom components and screens.
@@ -84,6 +87,7 @@ export const Header = ({ title, subtitle, size = 'md', center = true, ...props }
 ---
 
 ## Extending the Theme
+
 - Add new tokens to `themes.ts` and update the `Theme` type in `src/theme/types.ts`.
 - Use the same naming conventions and structure for consistency.
 - Document new tokens and their intended use in this file.
@@ -91,6 +95,7 @@ export const Header = ({ title, subtitle, size = 'md', center = true, ...props }
 ---
 
 ## Resources
+
 - See `src/theme/` for all token definitions and theme logic.
 - See `COMPONENTS.md` for how each component uses tokens.
 - See `useThemedStyles` and `useTheme` hooks for best practices.

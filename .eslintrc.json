@@ -34,9 +34,9 @@
         "allowSeparatedGroups": true
       }
     ],
-  "import/no-duplicates": "error",
-  "react-native/no-unused-styles": "off",
-  "react/prop-types": "off"
+    "import/no-duplicates": "error",
+    "react-native/no-unused-styles": "off",
+    "react/prop-types": "off"
   },
   "env": {
     "react-native/react-native": true,

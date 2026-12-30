@@ -5,6 +5,7 @@ This guide covers best practices, onboarding, code style, architecture, and conv
 ---
 
 ## Table of Contents
+
 - [Onboarding](#onboarding)
 - [Export/Import Best Practices](#exportimport-best-practices)
 - [Import Ordering](#import-ordering)
@@ -18,6 +19,7 @@ This guide covers best practices, onboarding, code style, architecture, and conv
 ---
 
 ## Onboarding
+
 1. Clone the repo and install dependencies.
 2. Read the architecture and design system sections.
 3. Follow code style and commit conventions.
@@ -28,6 +30,7 @@ This guide covers best practices, onboarding, code style, architecture, and conv
 ---
 
 ## Export/Import Best Practices
+
 - Use named exports for all components, hooks, and utilities.
 - Use barrel files (`index.ts`) for each folder to simplify imports.
 - Example:
@@ -44,6 +47,7 @@ This guide covers best practices, onboarding, code style, architecture, and conv
 ---
 
 ## Import Ordering
+
 - Always import React and React types first:
   ```ts
   import React from 'react';
@@ -59,6 +63,7 @@ This guide covers best practices, onboarding, code style, architecture, and conv
 ---
 
 ## Component Declaration & displayName
+
 - Use arrow functions for components.
 - Assign `displayName` for debugging and DevTools.
 - Example:
@@ -70,12 +75,14 @@ This guide covers best practices, onboarding, code style, architecture, and conv
 ---
 
 ## Arrow Function Returns
+
 - Omit `return` for concise arrow functions with implicit return.
 - Use explicit `return` for multi-line logic.
 
 ---
 
 ## Props Usage
+
 - Type props directly: `props: Props`
 - Do not use `React.FC` (avoids children ambiguity and better type safety).
 - Example:
@@ -87,6 +94,7 @@ This guide covers best practices, onboarding, code style, architecture, and conv
 ---
 
 ## Barrel Exports
+
 - Use `index.ts` in each folder for exports.
 - Only export public APIs/components.
 - Avoid default exports; use named exports for tree-shaking and clarity.
@@ -94,6 +102,7 @@ This guide covers best practices, onboarding, code style, architecture, and conv
 ---
 
 ## Separation of Concerns & File Structure
+
 - Each component in its own file.
 - Styles/tokens in separate files.
 - Types/interfaces in `types.ts`.
@@ -118,6 +127,7 @@ This guide covers best practices, onboarding, code style, architecture, and conv
 ---
 
 ## Game Logic: Reducers & Context
+
 - All game logic (state, actions, transitions) lives in context and reducers.
 - UI components only dispatch actions and read state via selectors.
 - No game logic in UI components.
@@ -125,9 +135,10 @@ This guide covers best practices, onboarding, code style, architecture, and conv
 ---
 
 ## Example: Declaring and Exporting a Component
+
 ```tsx
 // src/components/button/Button.tsx
-type ButtonProps = { label: string; onPress: () => void; };
+type ButtonProps = { label: string; onPress: () => void };
 export const Button = ({ label, onPress }: ButtonProps) => (
   <Pressable onPress={onPress}>
     <Text>{label}</Text>
