@@ -1,6 +1,6 @@
 # 🪝 Custom Hooks Documentation
 
-This document provides API and usage information for all major custom hooks in the Yara Memory Game project. It is designed for reviewers and developers to quickly understand, adopt, and extend the hook logic in a scalable, maintainable way.
+This document provides API and usage information for all major custom hooks in the Yara Memory Game project. It helps developers quickly understand, adopt, and extend the hook logic in a scalable, maintainable way.
 
 ---
 
