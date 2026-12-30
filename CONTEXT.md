@@ -5,6 +5,7 @@ This guide explains how context and reducers are used for all game logic in the 
 ---
 
 ## Principles
+
 - All game logic lives in context and reducers.
 - UI components only dispatch actions and read state via selectors.
 - No game logic in UI components.
@@ -13,6 +14,7 @@ This guide explains how context and reducers are used for all game logic in the 
 ---
 
 ## Structure
+
 ```
 src/context/
   game/
@@ -176,20 +178,19 @@ export const selectGameStats = (state: GameState) => ({ ... });
 
 ### Actions
 
-Actions are functions that encapsulate business logic and dispatch reducer actions.
+Actions are functions that dispatch reducer actions. The game rules live in the reducer.
 
 ```ts
 /**
  * createGameActions
  *
- * Factory function to create all game actions (selectDifficulty, flipCard, reset) with access to current state and dispatch.
- * Ensures business logic is enforced before dispatching actions.
+ * Factory function to create all game actions (selectDifficulty, flipCard, reset).
+ * Depends only on dispatch, so the actions keep the same identity for the whole game.
  *
- * @param state Current game state
  * @param dispatch React dispatch function for game actions
  * @returns GameActions object
  */
-export function createGameActions(state: GameState, dispatch: React.Dispatch<any>): GameActions { ... }
+export function createGameActions(dispatch: React.Dispatch<GameAction>): GameActions { ... }
 ```
 
 ### Utilities
@@ -239,6 +240,7 @@ const { flipCard, reset } = useGameActions();
 ---
 
 ## Best Practices
+
 - Use selectors for reading state.
 - Use actions for updating state.
 - Keep context logic isolated from UI components.

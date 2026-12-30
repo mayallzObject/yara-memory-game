@@ -25,7 +25,7 @@ import {
  *
  * @param {object} props - Card props
  * @param {IGameCard} props.card - Card data object (flipped, matched, image, etc.)
- * @param {() => void} props.onPress - Flip handler
+ * @param {(id: string) => void} props.onPress - Flip handler. Keep it stable, or memo stops working
  * @param {string} [props.size] - Card size (e.g., 'medium', 'large')
  * @param {boolean} [props.disabled] - Disable interaction
  * @param {string} [props.testID] - For testing
@@ -58,8 +58,8 @@ export const CardComponent = ({
     if (!isInteractive) {
       return;
     }
-    onPress();
-  }, [isInteractive, onPress]);
+    onPress(card.id);
+  }, [isInteractive, onPress, card.id]);
 
   const handlePressIn = useCallback(() => {
     if (!isInteractive) {

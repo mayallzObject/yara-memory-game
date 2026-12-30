@@ -53,3 +53,10 @@ export const selectGameStats = (state: GameState) => ({
   matched: state.matched,
   efficiency: calculateEfficiency(state.matched, state.moves),
 });
+
+/**
+ * Selects whether a wrong pair is waiting to be flipped back.
+ * @param state Game state
+ * @returns True while the board is locked
+ */
+export const selectIsLocked = (state: GameState) => state.pendingFlipBack;

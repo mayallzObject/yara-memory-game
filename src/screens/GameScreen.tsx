@@ -15,14 +15,14 @@ import {
 import {
   selectCards,
   selectGameDifficulty,
+  selectIsLocked,
   selectMatched,
   selectStatus,
 } from '@/context/game/GameContextSelectors';
 import { useShadows } from '@/hooks/useShadows';
-import { flipBackAnimationDuration, resetLockDuration } from '@/context/game/constants';
+import { resetLockDuration } from '@/context/game/constants';
 import { useInteractionLock } from '@/hooks/useInteractionLock';
 import { useHaptics } from '@/hooks/useHaptics';
-import { IGameCard } from '@/types';
 
 import { createGameScreenTokens } from './GameScreen.tokens';
 import { useGameStats } from './hooks/useGameStats';
@@ -40,41 +40,19 @@ const GameScreen = () => {
   const status = useGameValue(selectStatus);
   const matched = useGameValue(selectMatched);
   const difficulty = useGameValue(selectGameDifficulty);
+  const locked = useGameValue(selectIsLocked);
 
   const { selectDifficulty, flipCard, reset } = useGameActions();
 
-  const { locked, lock, cancel } = useInteractionLock(flipBackAnimationDuration);
   const { locked: resetLocked, lock: resetLock } = useInteractionLock(resetLockDuration);
 
   const gameStats = useGameStats();
 
-  const flippedUnmatched = React.useMemo(
-    () => cards.filter(c => c.isFlipped && !c.isMatched),
-    [cards]
-  );
-
-  const handleCardPress = React.useCallback(
-    (card: IGameCard) => {
-      flipCard(card.id);
-
-      if (flippedUnmatched.length === 1 && !card.isMatched) {
-        const firstCard = flippedUnmatched[0];
-        const isMismatch = firstCard && firstCard.image !== card.image;
-
-        if (isMismatch) {
-          lock();
-        }
-      }
-    },
-    [flipCard, flippedUnmatched, lock]
-  );
-
   const handleResetPress = React.useCallback(() => {
-    cancel();
     buttonPress();
     reset();
     resetLock();
-  }, [buttonPress, reset, resetLock, cancel]);
+  }, [buttonPress, reset, resetLock]);
 
   return (
     <View style={styles.container}>
@@ -106,7 +84,7 @@ const GameScreen = () => {
                     key={card.id}
                     card={card}
                     size="medium"
-                    onPress={() => handleCardPress(card)}
+                    onPress={flipCard}
                     disabled={locked}
                     backImage={TILE_IMAGES.prideLogo}
                   />

@@ -13,7 +13,7 @@ const GameActionsContext = createContext<GameActions | null>(null);
 export const GameProvider = ({ children }: { children: ReactNode }) => {
   const [state, dispatch] = useReducer(gameReducer, initialState);
 
-  const actions = useMemo<GameActions>(() => createGameActions(state, dispatch), [state, dispatch]);
+  const actions = useMemo<GameActions>(() => createGameActions(dispatch), []);
 
   useEffect(() => {
     if (state.pendingFlipBack) {

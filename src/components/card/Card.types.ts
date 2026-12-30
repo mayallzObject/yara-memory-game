@@ -9,7 +9,7 @@ export interface CardHandle {
 
 export interface CardProps {
   card: IGameCard;
-  onPress: () => void;
+  onPress: (id: IGameCard['id']) => void;
   disabled?: boolean;
   size?: 'medium' | 'large';
   testID?: string;
